@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beglow - Giải Pháp Công Nghệ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0b0f;
+    --bg2:#111318;
+    --bg3:#1a1c24;
+    --accent:#4F8EF7;
+    --accent2:#7B5CF0;
+    --green:#22C55E;
+    --text:#F0F2F8;
+    --muted:#8B90A0;
+    --border:#252830;
+  }
+  body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-size:15px;line-height:1.65}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,11,15,0.92);backdrop-filter:blur(12px);z-index:99}
+  .logo{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;background:linear-gradient(135deg,#4F8EF7,#7B5CF0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  nav ul{list-style:none;display:flex;gap:32px}
+  nav ul a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+  nav ul a:hover{color:var(--text)}
+  .nav-cta{background:var(--accent);color:#fff;padding:9px 22px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .2s}
+  .nav-cta:hover{opacity:.85}
+
+  /* HERO */
+  .hero{padding:96px 48px 80px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,142,247,0.12);border:1px solid rgba(79,142,247,0.25);color:#4F8EF7;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.5px;margin-bottom:24px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#22C55E;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:46px;font-weight:700;line-height:1.15;letter-spacing:-1.5px;margin-bottom:20px}
+  h1 span{background:linear-gradient(135deg,#4F8EF7 0%,#7B5CF0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-desc{color:var(--muted);font-size:16px;line-height:1.75;margin-bottom:36px;max-width:440px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:#fff;padding:13px 28px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .15s,opacity .15s}
+  .btn-primary:hover{transform:translateY(-2px);opacity:.9}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);padding:13px 28px;border-radius:9px;text-decoration:none;font-weight:500;font-size:15px;transition:border-color .2s,background .2s}
+  .btn-ghost:hover{border-color:#4F8EF7;background:rgba(79,142,247,0.06)}
+
+  /* HERO VISUAL */
+  .hero-visual{position:relative}
+  .dashboard-mock{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;overflow:hidden}
+  .mock-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .mock-title{font-size:13px;font-weight:600;color:var(--muted)}
+  .status-live{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--green)}
+  .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .metric{background:var(--bg3);border-radius:10px;padding:14px 12px;border:1px solid var(--border)}
+  .metric-val{font-size:22px;font-weight:700;font-family:'Space Grotesk',sans-serif;margin-bottom:2px}
+  .metric-val.blue{color:#4F8EF7}
+  .metric-val.purple{color:#7B5CF0}
+  .metric-val.green{color:#22C55E}
+  .metric-label{font-size:10px;color:var(--muted);font-weight:500}
+  .chart-area{background:var(--bg3);border-radius:10px;padding:14px;border:1px solid var(--border);margin-bottom:10px}
+  .chart-label{font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:500}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:60px}
+  .bar{flex:1;border-radius:4px 4px 0 0;background:var(--border);position:relative;overflow:hidden;transition:height .3s}
+  .bar::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#4F8EF7,#7B5CF0);border-radius:4px 4px 0 0}
+  .page-list{display:flex;flex-direction:column;gap:6px}
+  .page-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border-radius:8px;padding:10px 12px;border:1px solid var(--border)}
+  .page-name{font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px}
+  .page-dot{width:8px;height:8px;border-radius:50%}
+  .page-stat{font-size:11px;color:var(--muted)}
+  .page-reach{font-size:12px;font-weight:600;color:#4F8EF7}
+
+  /* STATS */
+  .stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1100px;margin:0 auto}
+  .stat-item{text-align:center}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,#4F8EF7,#7B5CF0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .stat-text{font-size:13px;color:var(--muted);margin-top:4px}
+
+  /* SERVICES */
+  .section{padding:80px 48px;max-width:1100px;margin:0 auto}
+  .section-tag{font-size:12px;font-weight:600;letter-spacing:1px;color:#4F8EF7;text-transform:uppercase;margin-bottom:12px}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;letter-spacing:-1px;margin-bottom:12px;line-height:1.2}
+  .section-sub{color:var(--muted);font-size:15px;max-width:520px}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  .svc-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px 24px;transition:border-color .2s,transform .2s;cursor:default}
+  .svc-card:hover{border-color:rgba(79,142,247,0.4);transform:translateY(-4px)}
+  .svc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px}
+  .svc-icon.blue{background:rgba(79,142,247,0.15)}
+  .svc-icon.purple{background:rgba(123,92,240,0.15)}
+  .svc-icon.green{background:rgba(34,197,94,0.15)}
+  .svc-icon.orange{background:rgba(251,146,60,0.15)}
+  .svc-icon.pink{background:rgba(236,72,153,0.15)}
+  .svc-icon.teal{background:rgba(20,184,166,0.15)}
+  .svc-title{font-size:16px;font-weight:600;margin-bottom:10px;letter-spacing:-0.3px}
+  .svc-desc{font-size:13px;color:var(--muted);line-height:1.7}
+  .svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tag{font-size:11px;padding:4px 10px;border-radius:100px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)}
+
+  /* WHY */
+  .why-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 48px}
+  .why-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .why-list{display:flex;flex-direction:column;gap:20px;margin-top:36px}
+  .why-item{display:flex;gap:14px;align-items:flex-start}
+  .why-num{width:28px;height:28px;border-radius:7px;background:rgba(79,142,247,0.15);border:1px solid rgba(79,142,247,0.25);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#4F8EF7;flex-shrink:0;margin-top:2px}
+  .why-text strong{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+  .why-text span{font-size:13px;color:var(--muted)}
+  .why-visual{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:24px}
+  .process-step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border)}
+  .process-step:last-child{border-bottom:none}
+  .step-num{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+  .step-num.s1{background:rgba(79,142,247,0.2);color:#4F8EF7}
+  .step-num.s2{background:rgba(123,92,240,0.2);color:#7B5CF0}
+  .step-num.s3{background:rgba(34,197,94,0.2);color:#22C55E}
+  .step-num.s4{background:rgba(251,146,60,0.2);color:#FB923C}
+  .step-info strong{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+  .step-info span{font-size:12px;color:var(--muted)}
+
+  /* CTA */
+  .cta-section{padding:80px 48px;text-align:center;max-width:700px;margin:0 auto}
+  .cta-title{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;letter-spacing:-1.2px;margin-bottom:16px;line-height:1.2}
+  .cta-sub{color:var(--muted);font-size:16px;margin-bottom:36px}
+  .contact-form{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;text-align:left;max-width:520px;margin:0 auto}
+  .form-row{margin-bottom:16px}
+  .form-row label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:.3px}
+  .form-row input,.form-row textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-family:'Be Vietnam Pro',sans-serif;font-size:14px;outline:none;transition:border-color .2s;resize:none}
+  .form-row input:focus,.form-row textarea:focus{border-color:#4F8EF7}
+  .form-submit{width:100%;background:linear-gradient(135deg,#4F8EF7,#7B5CF0);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;transition:opacity .2s}
+  .form-submit:hover{opacity:.9}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto}
+  .footer-copy{font-size:13px;color:var(--muted)}
+  .footer-links{display:flex;gap:24px}
+  .footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+  .footer-links a:hover{color:var(--text)}
+  .footer-divider{border:none;border-top:1px solid var(--border);margin:0 48px}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hero{animation:fadeUp .6s ease forwards}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">beglow</div>
+  <ul>
+    <li><a href="#">Dịch vụ</a></li>
+    <li><a href="#">Studio Facebook</a></li>
+    <li><a href="#">Giải pháp</a></li>
+    <li><a href="#">Liên hệ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Tư vấn miễn phí</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> ĐANG HOẠT ĐỘNG</div>
+    <h1>Công nghệ<br>cho <span>Studio</span><br>Facebook của bạn</h1>
+    <p class="hero-desc">Beglow cung cấp giải pháp CNTT toàn diện — từ vận hành hệ thống studio Facebook, quản lý fanpage đến tối ưu hóa hiệu suất kỹ thuật số cho doanh nghiệp.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Bắt đầu ngay</a>
+      <a href="#services" class="btn-ghost">Xem dịch vụ</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="dashboard-mock">
+      <div class="mock-header">
+        <span class="mock-title">Beglow Studio Dashboard</span>
+        <span class="status-live"><span class="dot"></span> LIVE</span>
+      </div>
+      <div class="metric-row">
+        <div class="metric">
+          <div class="metric-val blue">4.2M</div>
+          <div class="metric-label">Tổng reach</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val purple">98.7%</div>
+          <div class="metric-label">Uptime</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val green">+38%</div>
+          <div class="metric-label">Tăng trưởng</div>
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-label">Lượt tương tác theo tuần</div>
+        <div class="bars">
+          <div class="bar" style="height:40%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:45%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:60%"></div>
+          <div class="bar" style="height:85%"></div>
+          <div class="bar" style="height:100%"></div>
+        </div>
+      </div>
+      <div class="page-list">
+        <div class="page-item">
+          <span class="page-name"><span class="page-dot" style="background:#4F8EF7"></span>Fanpage A</span>
+          <span class="page-stat">1.2M followers</span>
+          <span class="page-reach">+12%</span>
+        </div>
+        <div class="page-item">
+          <span class="page-name"><span class="page-dot" style="background:#7B5CF0"></span>Fanpage B</span>
+          <span class="page-stat">890K followers</span>
+          <span class="page-reach">+24%</span>
+        </div>
+        <div class="page-item">
+          <span class="page-name"><span class="page-dot" style="background:#22C55E"></span>Fanpage C</span>
+          <span class="page-stat">650K followers</span>
+          <span class="page-reach">+8%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">200+</div><div class="stat-text">Khách hàng tin tưởng</div></div>
+  <div class="stat-item"><div class="stat-num">50M+</div><div class="stat-text">Tổng reach quản lý</div></div>
+  <div class="stat-item"><div class="stat-num">99.9%</div><div class="stat-text">Uptime hệ thống</div></div>
+  <div class="stat-item"><div class="stat-num">5 năm</div><div class="stat-text">Kinh nghiệm thực chiến</div></div>
+</div>
+
+<div class="section" id="services">
+  <div class="section-tag">Dịch vụ</div>
+  <div class="section-title">Giải pháp toàn diện<br>cho hệ sinh thái số</div>
+  <div class="section-sub">Từ cơ sở hạ tầng kỹ thuật đến vận hành studio, Beglow đồng hành cùng doanh nghiệp ở mọi bước.</div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon blue">📡</div>
+      <div class="svc-title">Vận hành Studio Facebook</div>
+      <div class="svc-desc">Thiết lập và vận hành hệ thống studio livestream Facebook chuyên nghiệp, ổn định 24/7.</div>
+      <div class="svc-tags"><span class="tag">Livestream</span><span class="tag">OBS</span><span class="tag">Multi-stream</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon purple">🛠️</div>
+      <div class="svc-title">Hạ tầng CNTT</div>
+      <div class="svc-desc">Thiết kế và triển khai hạ tầng máy chủ, mạng, bảo mật phù hợp với quy mô doanh nghiệp.</div>
+      <div class="svc-tags"><span class="tag">Server</span><span class="tag">Network</span><span class="tag">Security</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon green">📊</div>
+      <div class="svc-title">Quản lý Fanpage</div>
+      <div class="svc-desc">Hệ thống quản lý nhiều fanpage đồng thời, theo dõi hiệu suất và tự động hóa nội dung.</div>
+      <div class="svc-tags"><span class="tag">Quản lý page</span><span class="tag">Analytics</span><span class="tag">Automation</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon orange">⚡</div>
+      <div class="svc-title">Tối ưu hiệu suất</div>
+      <div class="svc-desc">Phân tích dữ liệu, tối ưu thuật toán và cải thiện chỉ số reach, engagement cho page.</div>
+      <div class="svc-tags"><span class="tag">Data</span><span class="tag">Reach</span><span class="tag">Engagement</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon pink">🔒</div>
+      <div class="svc-title">Bảo mật tài khoản</div>
+      <div class="svc-desc">Bảo vệ fanpage và tài khoản quảng cáo, xử lý kháng cáo và khôi phục tài khoản bị khóa.</div>
+      <div class="svc-tags"><span class="tag">Kháng cáo</span><span class="tag">Bảo mật</span><span class="tag">Phục hồi</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon teal">💡</div>
+      <div class="svc-title">Tư vấn chiến lược số</div>
+      <div class="svc-desc">Tư vấn xây dựng chiến lược kỹ thuật số, lộ trình phát triển và công nghệ phù hợp.</div>
+      <div class="svc-tags"><span class="tag">Tư vấn</span><span class="tag">Chiến lược</span><span class="tag">Roadmap</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="why-section">
+  <div class="why-inner">
+    <div>
+      <div class="section-tag">Tại sao chọn Beglow?</div>
+      <div class="section-title">Kỹ thuật vững,<br>vận hành bền</div>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-text"><strong>Đội ngũ kỹ thuật chuyên sâu</strong><span>Kỹ sư có kinh nghiệm thực tế trong cả CNTT lẫn vận hành nền tảng số.</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-text"><strong>Giám sát 24/7</strong><span>Hệ thống monitoring liên tục, cảnh báo sớm và xử lý sự cố tức thời.</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-text"><strong>Giải pháp tùy chỉnh</strong><span>Không có mô hình một-cho-tất-cả — mỗi hệ thống được thiết kế riêng theo nhu cầu.</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-text"><strong>Cam kết kết quả</strong><span>SLA rõ ràng, báo cáo minh bạch và hỗ trợ trực tiếp qua Zalo/Facebook.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px;letter-spacing:.5px">QUY TRÌNH LÀM VIỆC</div>
+      <div class="process-step">
+        <div class="step-num s1">1</div>
+        <div class="step-info"><strong>Tư vấn & Khảo sát</strong><span>Hiểu nhu cầu thực tế và đánh giá hệ thống hiện tại</span></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num s2">2</div>
+        <div class="step-info"><strong>Thiết kế giải pháp</strong><span>Lập phương án kỹ thuật, timeline và báo giá chi tiết</span></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num s3">3</div>
+        <div class="step-info"><strong>Triển khai & Bàn giao</strong><span>Setup hệ thống, đào tạo nhân sự và kiểm thử toàn diện</span></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num s4">4</div>
+        <div class="step-info"><strong>Vận hành & Hỗ trợ</strong><span>Giám sát liên tục, cập nhật và hỗ trợ kỹ thuật dài hạn</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section" id="contact">
+  <div class="section-tag" style="text-align:center">Liên hệ</div>
+  <div class="cta-title">Sẵn sàng nâng cấp<br>hệ thống của bạn?</div>
+  <p class="cta-sub">Để lại thông tin, đội ngũ Beglow sẽ tư vấn giải pháp phù hợp trong vòng 24 giờ.</p>
+  <div class="contact-form">
+    <div class="form-row">
+      <label>Họ và tên</label>
+      <input type="text" placeholder="Nguyễn Văn A">
+    </div>
+    <div class="form-row">
+      <label>Số điện thoại / Zalo</label>
+      <input type="text" placeholder="0901 234 567">
+    </div>
+    <div class="form-row">
+      <label>Dịch vụ quan tâm</label>
+      <input type="text" placeholder="Studio Facebook, quản lý fanpage...">
+    </div>
+    <div class="form-row">
+      <label>Mô tả nhu cầu</label>
+      <textarea rows="3" placeholder="Mô tả ngắn về nhu cầu của bạn..."></textarea>
+    </div>
+    <button class="form-submit">Gửi yêu cầu tư vấn →</button>
+  </div>
+</div>
+
+<hr class="footer-divider">
+<footer>
+  <div class="logo">beglow</div>
+  <div class="footer-copy">© 2025 Beglow. Giải pháp công nghệ thông tin.</div>
+  <div class="footer-links">
+    <a href="#">Facebook</a>
+    <a href="#">Zalo</a>
+    <a href="#">Email</a>
+  </div>
+</footer>
+
+</body>
+</html>
