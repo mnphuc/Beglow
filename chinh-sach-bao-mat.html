@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chính Sách Bảo Mật - Beglow</title>
+<meta name="description" content="Chính sách bảo mật của Beglow: cam kết bảo vệ dữ liệu, mã hóa, kiểm soát truy cập, giám sát hệ thống và ứng phó sự cố an toàn thông tin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0b0f;
+    --bg2:#111318;
+    --bg3:#1a1c24;
+    --accent:#4F8EF7;
+    --accent2:#7B5CF0;
+    --green:#22C55E;
+    --text:#F0F2F8;
+    --muted:#8B90A0;
+    --border:#252830;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-size:15px;line-height:1.65}
+  a{color:inherit}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,11,15,0.92);backdrop-filter:blur(12px);z-index:99}
+  .logo{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;background:linear-gradient(135deg,#4F8EF7,#7B5CF0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+  nav ul{list-style:none;display:flex;gap:32px}
+  nav ul a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+  nav ul a:hover,nav ul a.active{color:var(--text)}
+  .nav-cta{background:var(--accent);color:#fff;padding:9px 22px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .2s}
+  .nav-cta:hover{opacity:.85}
+
+  /* HEADER */
+  .doc-header{padding:72px 48px 40px;max-width:980px;margin:0 auto}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,142,247,0.12);border:1px solid rgba(79,142,247,0.25);color:#4F8EF7;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.5px;margin-bottom:22px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#22C55E;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;line-height:1.15;letter-spacing:-1.5px;margin-bottom:16px}
+  h1 span{background:linear-gradient(135deg,#4F8EF7 0%,#7B5CF0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .doc-meta{color:var(--muted);font-size:14px;display:flex;gap:20px;flex-wrap:wrap}
+  .doc-meta strong{color:var(--text);font-weight:600}
+
+  /* LAYOUT */
+  .doc-layout{max-width:980px;margin:0 auto;padding:24px 48px 64px;display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+
+  /* TOC */
+  .toc{position:sticky;top:96px}
+  .toc-title{font-size:12px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .toc ol{list-style:none;counter-reset:toc;display:flex;flex-direction:column;gap:2px}
+  .toc li{counter-increment:toc}
+  .toc a{display:block;padding:8px 12px;border-radius:8px;font-size:13px;color:var(--muted);text-decoration:none;transition:background .2s,color .2s;border-left:2px solid transparent}
+  .toc a::before{content:counter(toc) ". ";color:var(--accent);font-weight:600}
+  .toc a:hover{background:var(--bg2);color:var(--text)}
+
+  /* CONTENT */
+  .doc-content{min-width:0}
+  .intro-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:40px;color:var(--muted);font-size:15px;line-height:1.85}
+  .intro-box strong{color:var(--text)}
+  section.block{margin-bottom:44px;scroll-margin-top:96px}
+  section.block h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:16px;display:flex;align-items:baseline;gap:12px}
+  section.block h2 .idx{font-size:14px;color:var(--accent);font-weight:700;flex-shrink:0}
+  section.block h3{font-size:15px;font-weight:600;margin:22px 0 8px}
+  section.block p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:14px}
+  section.block ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:8px 0 16px}
+  section.block ul li{color:var(--muted);font-size:15px;line-height:1.7;padding-left:26px;position:relative}
+  section.block ul li::before{content:'';position:absolute;left:4px;top:9px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,#4F8EF7,#7B5CF0)}
+  section.block ul li strong{color:var(--text);font-weight:600}
+
+  .callout{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:18px 20px;margin:16px 0;font-size:14px;color:var(--text);line-height:1.75}
+  .callout .ico{color:var(--green);font-weight:700;margin-right:6px}
+
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+  .pillar{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .pillar .ic{font-size:20px;margin-bottom:10px}
+  .pillar h4{font-size:14px;font-weight:600;margin-bottom:6px}
+  .pillar p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+
+  .contact-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:8px}
+  .contact-card .row{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);padding:8px 0}
+  .contact-card .row strong{color:var(--text);min-width:130px;display:inline-block}
+  .contact-card a{color:var(--accent);text-decoration:none}
+
+  /* FOOTER */
+  .footer-divider{border:none;border-top:1px solid var(--border);margin:0 48px}
+  footer{padding:32px 48px;display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:0 auto;flex-wrap:wrap;gap:16px}
+  .footer-copy{font-size:13px;color:var(--muted)}
+  .footer-links{display:flex;gap:24px;flex-wrap:wrap}
+  .footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+  .footer-links a:hover{color:var(--text)}
+
+  @media(max-width:860px){
+    nav{padding:16px 20px}
+    nav ul{display:none}
+    .doc-header{padding:48px 20px 28px}
+    h1{font-size:32px}
+    .doc-layout{grid-template-columns:1fr;padding:16px 20px 48px;gap:28px}
+    .toc{position:static;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
+    .pillars{grid-template-columns:1fr}
+    footer{flex-direction:column;text-align:center;padding:32px 20px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">beglow</a>
+  <ul>
+    <li><a href="index.html#services">Dịch vụ</a></li>
+    <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+    <li><a href="chinh-sach-bao-mat.html" class="active">Bảo mật</a></li>
+    <li><a href="quyen-rieng-tu.html">Quyền riêng tư</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-cta">Tư vấn miễn phí</a>
+</nav>
+
+<div class="doc-header">
+  <div class="hero-badge"><span class="dot"></span> AN TOÀN THÔNG TIN</div>
+  <h1>Chính sách <span>bảo mật</span></h1>
+  <div class="doc-meta">
+    <span>Cập nhật lần cuối: <strong>24/05/2026</strong></span>
+    <span>Hiệu lực: <strong>Toàn bộ dịch vụ Beglow</strong></span>
+  </div>
+</div>
+
+<div class="doc-layout">
+  <aside class="toc">
+    <div class="toc-title">Mục lục</div>
+    <ol>
+      <li><a href="#cam-ket">Cam kết bảo mật</a></li>
+      <li><a href="#nguyen-tac">Nguyên tắc cốt lõi</a></li>
+      <li><a href="#ma-hoa">Mã hóa dữ liệu</a></li>
+      <li><a href="#truy-cap">Kiểm soát truy cập</a></li>
+      <li><a href="#ha-tang">Bảo mật hạ tầng</a></li>
+      <li><a href="#giam-sat">Giám sát & ghi log</a></li>
+      <li><a href="#su-co">Ứng phó sự cố</a></li>
+      <li><a href="#trach-nhiem">Trách nhiệm người dùng</a></li>
+      <li><a href="#lien-he">Liên hệ</a></li>
+    </ol>
+  </aside>
+
+  <div class="doc-content">
+    <div class="intro-box">
+      Tại <strong>Beglow</strong>, bảo mật không phải là một tính năng bổ sung mà là <strong>nguyên tắc nền tảng</strong> trong mọi giải pháp chúng tôi cung cấp. Tài liệu này mô tả các biện pháp kỹ thuật và quy trình mà Beglow áp dụng để bảo vệ dữ liệu, hệ thống và tài khoản của khách hàng.
+    </div>
+
+    <section class="block" id="cam-ket">
+      <h2><span class="idx">01</span> Cam kết bảo mật</h2>
+      <p>Beglow cam kết áp dụng các tiêu chuẩn bảo mật cao nhất trong khả năng kỹ thuật để bảo vệ thông tin và tài sản số của khách hàng. Chúng tôi xem an toàn thông tin là trách nhiệm thường trực, không phải hành động một lần.</p>
+      <ul>
+        <li>Bảo vệ tính <strong>bảo mật</strong>, <strong>toàn vẹn</strong> và <strong>sẵn sàng</strong> của dữ liệu (mô hình CIA).</li>
+        <li>Liên tục cập nhật biện pháp phòng vệ trước các mối đe dọa mới.</li>
+        <li>Tuân thủ các quy định pháp luật Việt Nam về an toàn thông tin và bảo vệ dữ liệu cá nhân.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="nguyen-tac">
+      <h2><span class="idx">02</span> Nguyên tắc cốt lõi</h2>
+      <p>Mọi hệ thống của Beglow được thiết kế dựa trên các nguyên tắc bảo mật được công nhận rộng rãi trong ngành:</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="ic">🛡️</div>
+          <h4>Phòng vệ nhiều lớp</h4>
+          <p>Bảo mật theo chiều sâu (defense-in-depth): nhiều lớp kiểm soát thay vì phụ thuộc một điểm duy nhất.</p>
+        </div>
+        <div class="pillar">
+          <div class="ic">🔑</div>
+          <h4>Đặc quyền tối thiểu</h4>
+          <p>Mỗi tài khoản và dịch vụ chỉ được cấp quyền vừa đủ để thực hiện nhiệm vụ của mình.</p>
+        </div>
+        <div class="pillar">
+          <div class="ic">🚫</div>
+          <h4>Mặc định an toàn</h4>
+          <p>Cấu hình mặc định luôn là cấu hình an toàn nhất; mọi quyền mở rộng đều phải được phê duyệt.</p>
+        </div>
+        <div class="pillar">
+          <div class="ic">🔍</div>
+          <h4>Không tin tưởng mặc nhiên</h4>
+          <p>Áp dụng tư duy Zero Trust: mọi truy cập đều được xác thực và kiểm tra, kể cả từ bên trong.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ma-hoa">
+      <h2><span class="idx">03</span> Mã hóa dữ liệu</h2>
+      <p>Dữ liệu của khách hàng được bảo vệ bằng các thuật toán mã hóa hiện đại ở cả hai trạng thái:</p>
+      <ul>
+        <li><strong>Khi truyền tải:</strong> toàn bộ kết nối sử dụng giao thức TLS 1.2 trở lên (HTTPS), đảm bảo dữ liệu không bị nghe lén trên đường truyền.</li>
+        <li><strong>Khi lưu trữ:</strong> dữ liệu nhạy cảm được mã hóa ở mức lưu trữ; mật khẩu được băm (hash) một chiều với thuật toán mạnh, không lưu dạng văn bản thuần.</li>
+        <li><strong>Quản lý khóa:</strong> khóa mã hóa được lưu trữ tách biệt, luân chuyển định kỳ và giới hạn quyền truy cập.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="truy-cap">
+      <h2><span class="idx">04</span> Kiểm soát truy cập</h2>
+      <p>Việc truy cập vào hệ thống và dữ liệu được kiểm soát chặt chẽ nhằm ngăn chặn truy cập trái phép:</p>
+      <ul>
+        <li>Xác thực hai yếu tố (2FA) cho các tài khoản quản trị và hệ thống quan trọng.</li>
+        <li>Phân quyền theo vai trò (RBAC) — mỗi nhân sự chỉ thấy và thao tác phần dữ liệu liên quan đến công việc.</li>
+        <li>Thu hồi quyền truy cập ngay khi nhân sự thay đổi vị trí hoặc kết thúc hợp tác.</li>
+        <li>Chính sách mật khẩu mạnh và yêu cầu thay đổi định kỳ.</li>
+      </ul>
+      <div class="callout"><span class="ico">✔</span> Beglow <strong>không bao giờ</strong> yêu cầu khách hàng cung cấp mật khẩu qua điện thoại, email hay tin nhắn.</div>
+    </section>
+
+    <section class="block" id="ha-tang">
+      <h2><span class="idx">05</span> Bảo mật hạ tầng</h2>
+      <p>Hạ tầng kỹ thuật được củng cố để giảm thiểu bề mặt tấn công và đảm bảo vận hành liên tục:</p>
+      <ul>
+        <li><strong>Tường lửa & VPN:</strong> kiểm soát lưu lượng mạng, chỉ mở các cổng dịch vụ cần thiết.</li>
+        <li><strong>Cập nhật & vá lỗi:</strong> hệ điều hành và phần mềm được cập nhật bản vá bảo mật kịp thời.</li>
+        <li><strong>Sao lưu định kỳ:</strong> dữ liệu được sao lưu tự động và kiểm tra khả năng khôi phục.</li>
+        <li><strong>Cách ly môi trường:</strong> môi trường thử nghiệm và vận hành được tách biệt hoàn toàn.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="giam-sat">
+      <h2><span class="idx">06</span> Giám sát & ghi log</h2>
+      <p>Hệ thống được giám sát liên tục 24/7 để phát hiện sớm các dấu hiệu bất thường:</p>
+      <ul>
+        <li>Ghi nhật ký (log) các hoạt động truy cập và thao tác quan trọng.</li>
+        <li>Cảnh báo tự động khi phát hiện hành vi đăng nhập bất thường hoặc lưu lượng đột biến.</li>
+        <li>Đội ngũ kỹ thuật trực vận hành, sẵn sàng phản ứng khi có cảnh báo.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="su-co">
+      <h2><span class="idx">07</span> Ứng phó sự cố</h2>
+      <p>Trong trường hợp xảy ra sự cố an toàn thông tin, Beglow áp dụng quy trình ứng phó rõ ràng:</p>
+      <ul>
+        <li><strong>Phát hiện & cô lập:</strong> xác định phạm vi ảnh hưởng và cô lập hệ thống bị tác động.</li>
+        <li><strong>Khắc phục:</strong> xử lý nguyên nhân gốc rễ và khôi phục dịch vụ từ bản sao lưu an toàn.</li>
+        <li><strong>Thông báo:</strong> thông báo cho khách hàng bị ảnh hưởng trong thời gian sớm nhất có thể.</li>
+        <li><strong>Rút kinh nghiệm:</strong> phân tích sau sự cố để ngăn ngừa tái diễn.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="trach-nhiem">
+      <h2><span class="idx">08</span> Trách nhiệm người dùng</h2>
+      <p>Bảo mật là nỗ lực chung. Để giữ an toàn cho tài khoản của mình, khách hàng nên:</p>
+      <ul>
+        <li>Sử dụng mật khẩu mạnh, riêng biệt và bật xác thực hai yếu tố khi có thể.</li>
+        <li>Không chia sẻ thông tin đăng nhập cho bên thứ ba.</li>
+        <li>Cảnh giác với email, tin nhắn lừa đảo (phishing) mạo danh Beglow.</li>
+        <li>Thông báo ngay cho Beglow khi phát hiện dấu hiệu bất thường về tài khoản.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="lien-he">
+      <h2><span class="idx">09</span> Liên hệ</h2>
+      <p>Nếu bạn có câu hỏi về chính sách bảo mật hoặc muốn báo cáo lỗ hổng, vui lòng liên hệ:</p>
+      <div class="contact-card">
+        <div class="row"><strong>Bộ phận</strong> An toàn thông tin Beglow</div>
+        <div class="row"><strong>Email</strong> <a href="mailto:security@beglow.vn">security@beglow.vn</a></div>
+        <div class="row"><strong>Hotline / Zalo</strong> 0901 234 567</div>
+        <div class="row"><strong>Thời gian</strong> Hỗ trợ 24/7 cho sự cố bảo mật</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<hr class="footer-divider">
+<footer>
+  <a href="index.html" class="logo">beglow</a>
+  <div class="footer-copy">© 2025 Beglow. Giải pháp công nghệ thông tin.</div>
+  <div class="footer-links">
+    <a href="gioi-thieu.html">Giới thiệu</a>
+    <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+    <a href="quyen-rieng-tu.html">Quyền riêng tư</a>
+  </div>
+</footer>
+
+</body>
+</html>
